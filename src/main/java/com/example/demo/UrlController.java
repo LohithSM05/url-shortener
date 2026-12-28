@@ -2,6 +2,8 @@ package com.example.demo;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.net.URI;
+import java.net.URISyntaxException;
 
 @RestController
 public class UrlController {
@@ -13,9 +15,27 @@ public class UrlController {
     }
 
     @PostMapping("/shorten")
-    public String shorten(@RequestBody String longUrl) {
-        UrlMapping saved = repository.save(new UrlMapping(longUrl));
-        return String.valueOf(saved.getId());
+    public ResponseEntity<String> shorten(@RequestBody String longUrl) {
+        String url = longUrl.trim();
+        if (!isValid(url)) {
+            return ResponseEntity.badRequest().body("Invalid URL");
+        }
+        UrlMapping saved = repository.save(new UrlMapping(url));
+        return ResponseEntity.ok(String.valueOf(saved.getId()));
+    }
+
+    private boolean isValid(String url) {
+        if (url.length() > 2048) {
+            return false;
+        }
+        try {
+            URI uri = new URI(url);
+            String scheme = uri.getScheme();
+            boolean web = "http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme);
+            return web && uri.getHost() != null;
+        } catch (URISyntaxException e) {
+            return false;
+        }
     }
 
     @GetMapping("/{code}")
