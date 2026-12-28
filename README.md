@@ -28,5 +28,8 @@ curl.exe -X POST http://localhost:8080/shorten -H "Content-Type: text/plain" -d 
 
 4. Open `http://localhost:8080/<code>` in a browser.
 
+5. Input validation
+
+
 ## Planned
-Input validation, link expiry, tests, Redis caching, Docker and deployment
+link expiry, tests, Redis caching, Docker and deployment
