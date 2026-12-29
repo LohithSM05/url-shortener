@@ -24,7 +24,7 @@ public class UrlController {
         return ResponseEntity.ok(String.valueOf(saved.getId()));
     }
 
-    private boolean isValid(String url) {
+    static boolean isValid(String url) {
         if (url.length() > 2048) {
             return false;
         }
