@@ -9,7 +9,7 @@ Java 21, Spring Boot 4.2.1, Spring Data JPA, PostgreSQL, Maven
 | Method | Path | Description |
 |---|---|---|
 | POST | `/shorten` | Send a long URL as plain text; returns a short code |
-| GET | `/{code}` | 302 redirect to the long URL, or 404 if not found |
+| GET | `/{code}` | 302 redirect, 404 if not found, 410 if expired (links last 7 days) |
 
 ## Run locally (Windows)
 1. Create a PostgreSQL database named `urlshortner`.
@@ -32,4 +32,4 @@ curl.exe -X POST http://localhost:8080/shorten -H "Content-Type: text/plain" -d 
 
 
 ## Planned
-link expiry, tests, Redis caching, Docker and deployment
+Redis caching, Docker and deployment

@@ -41,9 +41,14 @@ public class UrlController {
     @GetMapping("/{code}")
     public ResponseEntity<Void> redirect(@PathVariable Long code) {
         return repository.findById(code)
-                .map(m -> ResponseEntity.status(302)
-                        .header("Location", m.getLongUrl())
-                        .<Void>build())
+                .map(m -> {
+                    if (m.isExpired()) {
+                        return ResponseEntity.status(410).<Void>build();
+                    }
+                    return ResponseEntity.status(302)
+                            .header("Location", m.getLongUrl())
+                            .<Void>build();
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 }
